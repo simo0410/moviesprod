@@ -4,11 +4,21 @@
 
 {% block body %}
     <h1>{{ category.nom|upper }}</h1>
+
+    <a href="{{ path('app_category_edit', {id: category.id}) }}">Modifier</a>
+
+    <form method="post" action="{{ path('app_category_delete', {id: category.id}) }}"
+        onSubmit="return confirm('Supprimer cette catégorie ?');">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete'~ category.id) }}">
+        <button type="submit">Supprimer</button>
+    </form>
+
     <ul>
         {% for film in category.films %}
             <li>
                 <a href="{{ path('app_film_show', {id: film.id }) }}">{{ film.titre }}</a>
                 -{{ film.description }}
+                
             </li>
             {% else %}
                 <li>

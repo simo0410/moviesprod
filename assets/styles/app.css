@@ -1,3 +1,22 @@
 body {
     background-color: skyblue;
 }
+
+.flash-success {
+    color: green;
+    font-weight: bold;
+}
+
+.flash-error {
+    color: white;
+    background-color: #7c1d94;
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-weight: bold;
+    animation: clignote 0.9s steps(3, end) 3; /* clignote 3 fois */
+}
+
+@keyframes clignote {
+    0%  { background-color: #7c1d94; color: white; }
+    50%      { opacity: 0.3; }
+}

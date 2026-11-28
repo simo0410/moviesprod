@@ -4,10 +4,13 @@
 
 {% block body %}
     <h1>{{ title }}</h1>
+    <a href="{{ path('app_category_new') }}">Ajouter une catégorie</a>
+
     <ul>
         {% for category in categories %}
             <li>
                 <h2><a href="{{ path('app_category_show', {id: category.id}) }}">{{ category.nom|capitalize }}</a></h2>
+                - <a href="{{ path('app_category_edit', {id: category.id}) }}">Modifier</a>
             </li> 
         {% endfor %}
     </ul>
