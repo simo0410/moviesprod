@@ -4,6 +4,8 @@
 
 {% block body %}
     <h1>Liste des films</h1>
+    <a href="{{ path('app_film_new') }}">Ajouter un film</a>
+
     <ul>
         {% for film in films %}
             <li>

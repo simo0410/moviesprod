@@ -1,0 +1,30 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Modifier {{ film.titre }} {% endblock %}
+
+{% block body %}
+    <h1>Modifier un film</h1>
+
+    {{ form_start(form) }}
+        {{ form_row(form.titre) }}
+        {{ form_row(form.description) }}
+        {{ form_row(form.category) }}
+        {{ form_row(form.artists) }}
+        <button type="submit">Modifier</button>
+    {{ form_end(form) }}
+
+    <a href="{{ path('app_film') }}">Retour à la liste</a>    
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
