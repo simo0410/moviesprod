@@ -99,7 +99,6 @@ final class ArtistController extends AbstractController
     }
 
 
-
     //Méthode show
     #[Route('/{id}', name: 'app_artist_show', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function show(int $id, EntityManagerInterface $em): Response
