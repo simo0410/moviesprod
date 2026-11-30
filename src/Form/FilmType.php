@@ -21,11 +21,13 @@ class FilmType extends AbstractType
             ->add('description')
             ->add('category', EntityType::class, [
                 'class' => Category::class,
+                'label' => 'catégorie',
                 'choice_label' => 'nom',
                 'placeholder' => '-- Choisir une catégorie --',
             ])
             ->add('artists', EntityType::class, [
                 'class' => Artist::class,
+                'label' => 'Artistes',
                 'choice_label' => fn (Artist $artist) => $artist->getFirstname() . ' ' . $artist->getLastname(),
                 'multiple' => true,
                 'expanded' => true,

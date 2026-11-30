@@ -1,0 +1,9 @@
+{{ form_start(form) }}
+
+    {{ form_row(form.titre) }}
+    {{ form_row(form.description) }}
+    {{ form_row(form.category) }}
+    {{ form_row(form.artists) }}
+    <button type="submit">{{ button_label|default('Ajouter') }}</button>
+    
+{{ form_end(form) }}

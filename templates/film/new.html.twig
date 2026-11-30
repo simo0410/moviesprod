@@ -5,13 +5,11 @@
 {% block body %}
     <h1>Ajouter un film</h1>
 
-    {{ form_start(form) }}
-        {{ form_row(form.titre) }}
-        {{ form_row(form.description) }}
-        {{ form_row(form.category) }}
-        {{ form_row(form.artists) }}
-        <button type="submit">Ajouter</button>
-    {{ form_end(form) }}
+    {{ include('film/_form.html.twig') }}
+     
+
+    
+
     <a href="{{ path('app_film') }}">Retour à la liste</a>
 {% endblock %}
 
