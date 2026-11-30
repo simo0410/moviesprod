@@ -1,0 +1,15 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Modifier {{ artist.firstname }} {{ artist.lastname }}{% endblock %}
+
+{% block body %}
+    <h1>Modifier un artist</h1>
+    {{ form_start(form) }}
+        {{ form_row(form.firstname) }}
+        {{ form_row(form.lastname) }}
+        {{ form_row(form.birthDate) }}
+        {{ form_row(form.gender) }}
+        <button type="submit">Modifier</button>
+    
+    {{ form_end(form) }}
+{% endblock %}

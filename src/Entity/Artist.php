@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\ArtistRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Symfony\Component\Validator\Constraints as Assert;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -18,15 +19,23 @@ class Artist
     private ?int $id = null;
 
     #[ORM\Column(length: 60)]
+    #[Assert\NotBlank(message: 'ce champ est obligatoire !')]
+    #[Assert\Length(max: 60, maxMessage: 'Le nom ne peut pas dépasser {{ limit }} caractères !')]
     private ?string $firstname = null;
 
     #[ORM\Column(length: 60)]
+    #[Assert\NotBlank(message: 'ce champ est obligatoire !')]
+    #[Assert\Length(max: 60, maxMessage: 'Le prénom ne peut pas dépasser  {{ limit }} caractères !')]
     private ?string $lastname = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[Assert\NotNull(message: 'la date de naissance est obligatoire !')]
+    #[Assert\LessThan('today', message: 'la date de naissance doit être dans le passé !')]
     private ?\DateTime $birthDate = null;
 
     #[ORM\Column(length: 1)]
+    #[Assert\NotBlank(message: 'Choisis un genre !')]
+    #[Assert\Choice(choices: ['M', 'F'], message: 'genre invalide !')]
     private ?string $gender = null;
 
     /**
@@ -79,7 +88,7 @@ class Artist
         return $this->birthDate;
     }
 
-    public function setBirthDate(\DateTime $birthDate): static
+    public function setBirthDate(?\DateTime $birthDate): static
     {
         $this->birthDate = $birthDate;
 
@@ -91,7 +100,7 @@ class Artist
         return $this->gender;
     }
 
-    public function setGender(string $gender): static
+    public function setGender(?string $gender): static
     {
         $this->gender = $gender;
 

@@ -5,6 +5,8 @@
 {% block body %}
     <h1>{{ title }}</h1>
 
+    <a href="{{ path('app_artist_new') }}">Ajouter un artiste</a>
+
     <table border="1">
         <thead>
             <tr>
@@ -16,7 +18,8 @@
         {% for artist in artists %}
             <tr>
                 <td><a href="{{ path('app_artist_show', {id: artist.id}) }}">{{ artist.firstname|capitalize }}</a></td>
-                <td>{{ artist.lastname|upper }}</td>
+                <td>{{ artist.lastname }}</td>
+                <td><a href="{{ path('app_artist_edit', {id: artist.id}) }}">Modifier</a></td>
             </tr>  
          {% endfor %}
         </tbody>

@@ -1,0 +1,17 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Ajouter un artiste{% endblock %}
+
+{% block body %}
+    <h1>Ajouter un artiste</h1>
+
+    {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+        {{ form_row(form.firstname) }}
+        {{ form_row(form.lastname) }}
+        {{ form_row(form.birthDate) }}
+        {{ form_row(form.gender) }}
+        <button type="submit">Ajouter</button>
+    {{ form_end(form) }}
+
+    <a href="{{ path('app_artist_index') }}">Retour à la liste</a>
+{% endblock %}
