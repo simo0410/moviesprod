@@ -5,6 +5,7 @@ namespace App\DataFixtures;
 use App\Entity\Artist;
 use App\Entity\Category;
 use App\Entity\Film;
+use App\Entity\Review;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
@@ -58,13 +59,13 @@ class AppFixtures extends Fixture
 
         $leonardo = new Artist();
         $leonardo->setFirstName('Leonardo');
-        $leonardo->setlastName('Dicaprio');
+        $leonardo->setlastName('DiCaprio');
         $leonardo->setBirthDate(new \DateTime('1968-02-04'));
         $leonardo->setGender('M');
         $manager->persist($leonardo);
 
         $danzel = new Artist();
-        $danzel->setFirstName('Danzel');
+        $danzel->setFirstName('Denzel');
         $danzel->setlastName('Washington');
         $danzel->setBirthDate(new \DateTime('1963-02-04'));
         $danzel->setGender('M');
@@ -127,6 +128,38 @@ class AppFixtures extends Fixture
         $test->setCategory($action);
         /* $test->addArtist($tom); */
         $manager->persist($test);
+
+        $review1 = new Review();
+        $review1->setAuthor('Sull');
+        $review1->setContent('Un chef-d\'oeuvre, la fin est incroyable.');
+        $review1->setRating(5);
+        $review1->setCreatedAt(new \DateTimeImmutable('2026-11-20 18:30'));
+        $review1->setFilm($titanic);
+        $manager->persist($review1);
+
+        $review2 = new Review();
+        $review2->setAuthor('Sarah');
+        $review2->setContent('Beau film, mais un peu trop long !');
+        $review2->setRating(3);
+        $review2->setCreatedAt(new \DateTimeImmutable('2026-11-22 21:30'));
+        $review2->setFilm($titanic);
+        $manager->persist($review2);
+
+        $review3 = new Review();
+        $review3->setAuthor('Lydia');
+        $review3->setContent('Un film magnifique !');
+        $review3->setRating(5);
+        $review3->setCreatedAt(new \DateTimeImmutable('2026-11-25 22:00'));
+        $review3->setFilm($titanic);
+        $manager->persist($review3);
+
+        $review4 = new Review();
+        $review4->setAuthor('Robert');
+        $review4->setContent('Super !');
+        $review4->setRating(4);
+        $review4->setCreatedAt(new \DateTimeImmutable('2026-10-22 23:30'));
+        $review4->setFilm($john);
+        $manager->persist($review4);
 
         $manager->flush();
     }
