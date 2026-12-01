@@ -7,9 +7,12 @@
 
     <a href="{{ path('app_film_edit', {id: film.id}) }}">Modifier</a>
 
-    <form method="post" action="{{ path('app_film_delete', {id: film.id}) }}"
-        onSubmit="return confirm('Supprimer ce film ?');">
-        <input type="hidden" name="_token" value="{{ csrf_token('delete'~ film.id) }}">
+    <form
+        method="post"
+        action="{{ path('app_film_delete', {id: film.id}) }}"
+        onSubmit="return confirm('Supprimer ce film ?');"
+    >
+        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ film.id) }}">
         <button type="submit">Supprimer</button>
     </form>
 
@@ -35,6 +38,22 @@
     <p>catégorie :
         <a href="{{ path('app_category_show', {id: film.category.id}) }}">{{ film.category.nom }}</a>
     </p>
+
+    <h2>Critiques</h2>
+
+    <ul>
+        {% for review in film.reviews %}
+            <li>
+                <strong>{{ review.author }}</strong> - {{ review.rating }}/5
+                - le {{ review.createdAt|date('d/m/Y à H:i') }}
+                <p>{{ review.content }} </p>
+            </li>
+
+        {% else %}
+            <p>Aucune critique pour ce film !</p>
+            
+        {% endfor %}
+    </ul>
 
     <a href="{{ path('app_film') }}">Retour à la liste</a>
 {% endblock %}
