@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\ReviewRepository;
 use Doctrine\DBAL\Types\Types;
+use Symfony\Component\Validator\Constraints as Assert;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: ReviewRepository::class)]
@@ -16,18 +17,25 @@ class Review
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
+    #[Assert\NotBlank(message: "l'auteur est obligatoire !")]
+    #[Assert\length(max:100)]
     private ?string $author = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(message: "La critique ne peut pas être vide !")]
+    #[Assert\Length(min: 10, minMessage: 'La critique doit contenir au moins {{ limit }} caractères !')]
     private ?string $content = null;
 
     #[ORM\Column]
+    #[Assert\NotNull(message: 'Choisis une note !')]
+    #[Assert\Range(min: 1, max: 5, notInRangeMessage: 'La note doit être entre {{ min }} et {{ max }} !')]
     private ?int $rating = null;
 
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null; 
 
     #[ORM\ManyToOne(inversedBy: 'reviews')]
+    #[Assert\NotNull(message: 'Choisis un film !')]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?Film $film = null;
 
@@ -70,7 +78,7 @@ class Review
         return $this->rating;
     }
 
-    public function setRating(int $rating): static
+    public function setRating(?int $rating): static
     {
         $this->rating = $rating;
 
