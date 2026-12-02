@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Critiques{% endblock %}
+
+{% block body %}
+    <h1>Liste des critiques</h1>
+
+     <ul>
+        {% for review in reviews %}
+            <li>
+                <strong>{{ review.author }}</strong> sur 
+                <a href="{{ path('app_film_show', {id: review.film.id}) }}">{{ review.film.titre }}</a>
+                - {{ review.rating }}/5
+                - le {{ review.createdAt|date('d/m/Y à H:i') }}
+                <p>{{ review.content }} </p>
+            </li>
+
+        {% else %}
+            <li>Aucune critique pour ce film !<li>
+         
+        {% endfor %}
+    </ul>
+
+    
+{% endblock %}

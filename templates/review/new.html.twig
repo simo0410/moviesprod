@@ -1,0 +1,22 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Ajouter une critique{% endblock %}
+
+{% block body %}
+    <h1>Ajouter une critique </h1>
+
+    {% include('review/_form.html.twig') %}
+
+    <a href="{{ path('app_film') }}">Retour à la liste</a>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+

@@ -25,11 +25,16 @@ class Review
     private ?int $rating = null;
 
     #[ORM\Column]
-    private ?\DateTimeImmutable $createdAt = null;
+    private ?\DateTimeImmutable $createdAt = null; 
 
     #[ORM\ManyToOne(inversedBy: 'reviews')]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?Film $film = null;
+
+    public function __construct()
+    {
+        $this->createdAt = new \DateTimeImmutable();  //maintenant
+    }
 
     public function getId(): ?int
     {
