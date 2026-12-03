@@ -20,19 +20,19 @@ final class ReviewController extends AbstractController
 
         return $this->render('review/index.html.twig', [
             'reviews' => $reviews,
-            'title' => 'Liste des films',
+            'title' => 'Liste des critiques',
         ]);
     }
 
     //Méthode Formulaire create
-    #[Route('/new', name:'app_review_new', methods: ['GET', 'POST'])]
+    #[Route('/new', name: 'app_review_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $em): Response
     {
         $review = new Review();
         $form = $this->createForm(ReviewType::class, $review);
         $form->handleRequest($request);
 
-        if($form->isSubmitted() && $form->isValid()) {
+        if ($form->isSubmitted() && $form->isValid()) {
             $em->persist($review);
             $em->flush();
 
@@ -45,11 +45,67 @@ final class ReviewController extends AbstractController
             'form' => $form,
         ]);
     }
+
+    //Méthode edit
+    #[Route('/{id}/edit', name: 'app_review_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    public function edit(int $id, Request $request, EntityManagerInterface $em): Response
+    {
+        $review = $em->getRepository(Review::class)->find($id);
+
+        if (!$review) {
+            throw $this->createNotFoundException('Aucune critique trouvée !');
+        }
+
+        $form = $this->createForm(ReviewType::class, $review);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->flush();
+
+            $this->addFlash('success', 'Critique modifiée !');
+            return $this->redirectToRoute('app_review');
+        }
+
+        return $this->render('review/edit.html.twig', [
+            'form' => $form,
+            'review' => $review,
+
+        ]);
+    }
+
+    //Méthode delete
+    #[Route('/{id}/delete', name: 'app_review_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function delete(int $id, Request $request, EntityManagerInterface $em): Response
+    {
+        $review = $em->getRepository(Review::class)->find($id);
+
+        if (!$review) {
+            throw $this->createNotFoundException('Aucune critique trouvée !');
+        }
+
+        if ($this->isCsrfTokenValid('delete' . $review->getId(), $request->getPayLoad()->getString('_token'))) {
+            $em->remove($review);
+            $em->flush();
+
+            $this->addFlash('success', 'Critique supprimée !');
+        }
+
+        return $this->redirectToRoute('app_review');
+    }
+
+    #[Route('/{id}', name: 'app_review_show', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function show(int $id, EntityManagerInterface $em): Response
+    {
+        $review = $em->getRepository(Review::class)->find($id);
+        if(!$review) {
+            throw $this->createNotFoundException('Aucun critique trouvée !');
+        }
+        return $this->render('review/show.html.twig', [
+            'review' => $review,
+        ]);
+
+    }
 }
 
 
-
-
  
-
-   

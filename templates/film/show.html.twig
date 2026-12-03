@@ -45,14 +45,23 @@
 
     <ul>
         {% for review in film.reviews %}
+            
             <li>
                 <strong>{{ review.author }}</strong> - {{ review.rating }}/5
                 - le {{ review.createdAt|date('d/m/Y à H:i') }}
                 <p>{{ review.content }} </p>
+
+                <a href="{{ path('app_review_edit', {id: review.id}) }}">Modifier</a>
+
+                <form method="post" action="{{ path('app_review_delete', {id: review.id }) }}"
+                    onsubmit="return confirm('Supprimer cette critique ?');">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ review.id)}}">
+                    <button type="submit">Supprimer</button>
+                </form>
             </li>
 
         {% else %}
-            <p>Aucune critique pour ce film !</p>
+            <li>Aucune critique pour ce film !</li>
             
         {% endfor %}
     </ul>

@@ -1,0 +1,33 @@
+{% extends "base.html.twig" %}
+
+{% block body %}
+    <h1>critiques</h1>
+
+    <a href="{{ path('app_review_edit', {id: review.id}) }}">Modifier</a>
+
+    <form method="post" action="{{ path('app_review_delete', {id: review.id }) }}"
+        onsubmit="return confirm('Supprimer cette critique ?');">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ review.id)}}">
+        <button type="submit">Supprimer</button>
+    </form>
+
+    <ul>
+        {% for review in reviews %}
+            <li>
+                <a href="{{ path('app_review_show', {id: review.id}) }}">{{ review }}</a>
+            </li>
+        {% else %}
+            <li>aucune critique trouvée !</li>
+            
+        {% endfor %}
+    </ul>
+
+    <a href="{{ path('app_review') }}">Retour à la liste</a>
+
+
+{% endblock %}
+
+
+
+
+
