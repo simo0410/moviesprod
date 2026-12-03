@@ -41,7 +41,7 @@
 
     <h2>Critiques</h2>
 
-    <a href="{{ path('app_review_new') }}">Ajouter une critique</a>
+    <a href="{{ path('app_review_new', {film: film.id}) }}">Ajouter une critique</a>
 
     <ul>
         {% for review in film.reviews %}

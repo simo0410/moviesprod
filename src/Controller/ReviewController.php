@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Film;
 use App\Entity\Review;
 use App\Form\ReviewType;
 use Doctrine\ORM\EntityManagerInterface;
@@ -29,7 +30,15 @@ final class ReviewController extends AbstractController
     public function new(Request $request, EntityManagerInterface $em): Response
     {
         $review = new Review();
-        $form = $this->createForm(ReviewType::class, $review);
+        $filmId = $request->query->getInt('film'); // lit ?film=6 -> 6 (ou 0 s'il n'y a rien)
+        if($filmId > 0) {
+            $film = $em->getRepository(Film::class)->find($filmId);
+            if($film){
+                $review->setFilm($film);   // le film est déjà dans l'objet
+            }
+        }
+
+        $form = $this->createForm(ReviewType::class, $review);  // donc le formulaire l'affiche sélectionné
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
