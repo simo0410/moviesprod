@@ -4,6 +4,7 @@ namespace App\Form;
 
 use App\Entity\Artist;
 use App\Entity\Category;
+use App\Entity\Director;
 use App\Entity\Film;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
@@ -31,6 +32,14 @@ class FilmType extends AbstractType
                 'choice_label' => fn (Artist $artist) => $artist->getFirstname() . ' ' . $artist->getLastname(),
                 'multiple' => true,
                 'expanded' => true,
+            ])
+
+            ->add('director', EntityType::class, [
+                'class' => Director::class,
+                'label' => 'Réalisateur',
+                'choice_label' => 'lastname',
+                'placeholder' => 'Réalisateur inconnu',
+                'required' => false,
             ])
         ;
     }

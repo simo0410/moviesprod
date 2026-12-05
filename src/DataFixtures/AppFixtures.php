@@ -4,6 +4,7 @@ namespace App\DataFixtures;
 
 use App\Entity\Artist;
 use App\Entity\Category;
+use App\Entity\Director;
 use App\Entity\Film;
 use App\Entity\Review;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -85,11 +86,36 @@ class AppFixtures extends Fixture
         $bob->setGender('M');
         $manager->persist($bob);
 
+        //Directors
+        $cameron = new Director();
+        $cameron->setFirstname('James');
+        $cameron->setlastname('Cameron');
+        $cameron->setBirthDate(new \DateTime('1954-08-16'));
+        $cameron->setNationality('Canadien');
+        $manager->persist($cameron);
+
+        $stone = new Director();
+        $stone->setFirstname('Oliver');
+        $stone->setlastname('Stone');
+        $stone->setBirthDate(new \DateTime('1946-09-15'));
+        $stone->setNationality('Americain');
+        $manager->persist($stone);
+
+        $nolan = new Director();
+        $nolan->setFirstname('Christophe');
+        $nolan->setlastname('Nolan');
+        $nolan->setBirthDate(new \DateTime('1970-07-30'));
+        $nolan->setNationality('Britannique');
+        $manager->persist($nolan);
+
+
+
         //Films
         $jfk = new Film();
         $jfk->setTitre('JFK');
         $jfk->setDescription('Enquête autour de l\'assassinat du président américain John Fitzgerald Kennedy');
         $jfk->setCategory($drame);
+        $jfk->setDirector($stone);
         $jfk->addArtist($kevin);
         $manager->persist($jfk);
 
@@ -97,6 +123,7 @@ class AppFixtures extends Fixture
         $malcolmx->setTitre('Malcolm X');
         /* $malcolmx->setDescription('un film biographique sur Malcolm X'); */
         $malcolmx->setCategory($biopic);
+        $malcolmx->setDirector($nolan);
         $malcolmx->addArtist($danzel);
         $manager->persist($malcolmx);
 
@@ -104,6 +131,7 @@ class AppFixtures extends Fixture
         $titanic->setTitre('Titanic');
         $titanic->setDescription('l\'histoire fictive de deux jeunes passagers du paquebot Titanic');
         $titanic->setCategory($romance);
+        $titanic->setDirector($cameron);
         $titanic->addArtist($leonardo);
         $titanic->addArtist($kate);
         $manager->persist($titanic);
@@ -160,6 +188,8 @@ class AppFixtures extends Fixture
         $review4->setCreatedAt(new \DateTimeImmutable('2026-10-22 23:30'));
         $review4->setFilm($john);
         $manager->persist($review4);
+
+
 
         $manager->flush();
     }

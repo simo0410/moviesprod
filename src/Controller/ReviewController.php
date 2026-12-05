@@ -92,7 +92,7 @@ final class ReviewController extends AbstractController
             throw $this->createNotFoundException('Aucune critique trouvée !');
         }
 
-        if ($this->isCsrfTokenValid('delete' . $review->getId(), $request->getPayLoad()->getString('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $review->getId(), $request->getPayload()->getString('_token'))) {
             $em->remove($review);
             $em->flush();
 

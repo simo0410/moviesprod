@@ -45,6 +45,10 @@ class Film
     #[ORM\OneToMany(targetEntity: Review::class, mappedBy: 'film')]
     private Collection $reviews;
 
+    #[ORM\ManyToOne(inversedBy: 'films')]
+    #[ORM\JoinColumn(nullable:true, onDelete: 'SET NULL')]
+    private ?Director $director = null;
+
     public function __construct()
     {
         $this->artists = new ArrayCollection();
@@ -142,6 +146,18 @@ class Film
                 $review->setFilm(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getDirector(): ?Director
+    {
+        return $this->director;
+    }
+
+    public function setDirector(?Director $director): static
+    {
+        $this->director = $director;
 
         return $this;
     }

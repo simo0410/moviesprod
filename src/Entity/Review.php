@@ -18,7 +18,7 @@ class Review
 
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank(message: "l'auteur est obligatoire !")]
-    #[Assert\length(max:100)]
+    #[Assert\Length(max:100)]
     private ?string $author = null;
 
     #[ORM\Column(type: Types::TEXT)]

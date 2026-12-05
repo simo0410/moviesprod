@@ -14,7 +14,7 @@
     >
         <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ film.id) }}">
         <button type="submit">Supprimer</button>
-    </form>
+    </form> 
 
 
     {% if film.description %}
@@ -24,7 +24,7 @@
     {% endif %}
 
     <ul>
-        {% for artist in film.artists %}
+        {% for artist in film.artists %}   {# relation toMany(acteurs) boucle for #} 
             <li>
                 <a href="{{ path('app_artist_show', {id: artist.id}) }}">{{ artist.firstname|capitalize }} {{ artist.lastname|upper }}</a>
                 {{ artist.gender == 'M' ? 'né' : 'née' }} le
@@ -34,6 +34,20 @@
             <li>Aucun artiste !</li>   
         {% endfor %}
     </ul>
+
+    <h2>Réalisateur</h2>
+
+    {% if film.director %}      {# relation toOne(réalisateur) boucle if #}
+
+        {# dans le path il faut partir de film: film.director.id(lien vers le réalisateur), le contrôleur envoie('film'=>$film) la variable director n'existe pas  #}   
+       <a href="{{ path('app_director_show', {id: film.director.id}) }}">{{ film.director.firstname }} {{ film.director.lastname }}</a> 
+
+    {% else %}
+
+        <p>Réalisateur inconnu !</p> 
+
+    {% endif %}
+   
 
     <p>catégorie :
         <a href="{{ path('app_category_show', {id: film.category.id}) }}">{{ film.category.nom }}</a>
@@ -53,9 +67,12 @@
 
                 <a href="{{ path('app_review_edit', {id: review.id}) }}">Modifier</a>
 
-                <form method="post" action="{{ path('app_review_delete', {id: review.id }) }}"
-                    onsubmit="return confirm('Supprimer cette critique ?');">
-                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ review.id)}}">
+                <form
+                    method="post"
+                    action="{{ path('app_review_delete', { id: review.id }) }}"
+                    onsubmit="return confirm('Supprimer cette critique ?');"
+                >
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ review.id) }}">
                     <button type="submit">Supprimer</button>
                 </form>
             </li>

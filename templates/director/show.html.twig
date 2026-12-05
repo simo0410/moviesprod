@@ -1,0 +1,39 @@
+{% extends "base.html.twig" %}
+{% block title %}{{ director.firstname }} {{ director.lastname }}{% endblock %}
+
+{% block body %}
+
+    <h1>{{ director.firstname }} {{ director.lastname|upper }}</h1>
+    <p>Date de naissance: {{ director.birthDate|date('d/m/Y') }}</p>
+    <p>Nationalité: {{ director.nationality }}</p>
+
+    <h2>Ses films</h2>
+
+    <ul>
+        {% for film in director.films %}
+
+            <li><a href="{{ path('app_film_show', {id: film.id}) }}">{{ film.titre }}</a></li>
+        {% else %}
+           <li>Aucun film pour ce réalisateur</li>      
+        {% endfor %}
+    </ul>
+
+     <a href="{{ path('app_director_edit', {id: director.id}) }}">Modifier</a>
+
+    <form
+
+        method="post"
+        action="{{ path('app_director_delete', {id: director.id}) }}"
+        onsubmit="return confirm('Supprimer ce réalisateur ?');"
+    >
+        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ director.id) }}">
+        <button type="submit">Supprimer</button>
+
+    </form>
+
+    <a href="{{ path('app_director_index') }}">Retour à la liste</a>
+
+{% endblock %}
+
+
+
